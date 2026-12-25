@@ -39,6 +39,18 @@ I used 485 eye photos from a free research collection called RIM-ONE DL. They co
 
 I did this because a useful tool must also work in a hospital it has never seen.
 
+Here are four of the photos. The top row is the photo, and the bottom row shows the expert's drawing.
+
+![Two healthy eyes and two glaucoma eyes with the expert's drawing](figure_examples.png)
+
+*Green = disc, blue = cup. In the two glaucoma eyes on the right, the cup fills more of the disc. The eye photos on this page are from RIM-ONE DL and are shown with the authors' permission.*
+
+Before using any AI, I looked at the expert's cup-to-disc ratio for all 311 eyes from the first hospital.
+
+![Expert cup-to-disc ratio for healthy and glaucoma eyes](figure_expert_ratio.png)
+
+*The average was 0.35 in healthy eyes and 0.71 in glaucoma eyes. The two colours overlap in the middle, so this number alone cannot decide for every person.*
+
 The full set of photos is not on this page. You can get it from the [official page](https://github.com/miag-ull/rim-one-dl).
 
 ## What I did
@@ -48,6 +60,12 @@ The full set of photos is not on this page. You can get it from the [official pa
 3. I showed the computer the photos with the expert's drawings, so it could learn to draw the disc and the cup by itself. (The model is a small U-Net, a type of AI made for outlining things in medical images.)
 4. I tested it one time on the two new hospitals. I did not change it after seeing the results.
 5. I measured the cup-to-disc ratio from the computer's drawings and compared it with the expert's.
+
+Of the 311 teaching photos, 249 were used to learn and 62 were used to check the learning. These graphs show how the computer improved.
+
+![Learning graphs for the disc and the cup](figure_training.png)
+
+*Left: the mistakes went down. Right: the drawings got closer to the expert's. An epoch is one full round through the learning photos. I trained for 80 rounds.*
 
 ## What happened
 
@@ -62,7 +80,7 @@ Here are three of my real test results, the best, the middle and the worst cup d
 
 ![The expert's outlines and the computer's outlines for three test eyes](figure_my_results.png)
 
-*Solid lines are the expert's drawing (green = disc, blue = cup). Dashed lines are the computer's drawing (yellow = disc, red = cup). In the worst one, the computer found no cup at all. These three photos are from RIM-ONE DL and are shown with the authors' permission.*
+*Solid lines are the expert's drawing (green = disc, blue = cup). Dashed lines are the computer's drawing (yellow = disc, red = cup). In the worst one, the computer found no cup at all.*
 
 **2. How close was the ratio?** On average, the computer's number was 0.082 away from the expert's number.
 
