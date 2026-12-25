@@ -24,6 +24,10 @@ In glaucoma, the bowl often grows and fills more of the plate. Doctors compare t
 
 > **Cup-to-disc ratio = height of the cup ÷ height of the disc**
 
+![Drawing of a small cup and a large cup inside the optic disc](figure_cup_and_disc.png)
+
+*This is a simple drawing, not a real eye photo.*
+
 For example, 0.3 means a small cup, and 0.8 means a large cup. A larger number can be a warning sign.
 
 ## The photos I used
@@ -35,7 +39,7 @@ I used 485 eye photos from a free research collection called RIM-ONE DL. They co
 
 I did this because a useful tool must also work in a hospital it has never seen.
 
-The eye photos are not on this page, because the owners do not allow sharing them. You can get them from the [official page](https://github.com/miag-ull/rim-one-dl).
+The full set of photos is not on this page. You can get it from the [official page](https://github.com/miag-ull/rim-one-dl).
 
 ## What I did
 
@@ -51,17 +55,23 @@ The eye photos are not on this page, because the owners do not allow sharing the
 
 | Part | Score | In simple words |
 |---|---|---|
-| Disc | 0.94 | Very close to the expert |
-| Cup | 0.77 | Fair. The cup is harder because its edge is not clear. |
+| Disc | 0.937 | Very close to the expert |
+| Cup | 0.769 | Fair. The cup is harder because its edge is not clear. |
 
-**2. How close was the ratio?** On average, the computer's number was 0.08 away from the expert's number.
+Here are three of my real test results, the best, the middle and the worst cup drawing.
+
+![The expert's outlines and the computer's outlines for three test eyes](figure_my_results.png)
+
+*Solid lines are the expert's drawing (green = disc, blue = cup). Dashed lines are the computer's drawing (yellow = disc, red = cup). In the worst one, the computer found no cup at all. These three photos are from RIM-ONE DL and are shown with the authors' permission.*
+
+**2. How close was the ratio?** On average, the computer's number was 0.082 away from the expert's number.
 
 **3. Could the ratio tell glaucoma eyes from healthy eyes?** I marked an eye as "possible glaucoma" when its ratio was above about 0.53. I chose this limit using only the first hospital.
 
 | Ratio measured by | Glaucoma eyes found | Healthy eyes wrongly marked | Overall score (AUC, 1 is perfect) |
 |---|---|---|---|
-| The expert | 51 of 56 | 20 of 118 | 0.93 |
-| The computer | 51 of 56 | 42 of 118 | 0.89 |
+| The expert | 51 of 56 | 20 of 118 | 0.926 |
+| The computer | 51 of 56 | 42 of 118 | 0.893 |
 
 ![The computer's number against the expert's number for each eye](figure_cdr_ai_vs_expert.png)
 
@@ -92,7 +102,7 @@ The eye photos are not on this page, because the owners do not allow sharing the
 
 ## How to run it
 
-1. Open `Optic_Disc_Cup_Glaucoma.ipynb` in Google Colab.
+1. Open the notebook (the `.ipynb` file) in Google Colab.
 2. Click **Runtime → Change runtime type → T4 GPU**.
 3. Click **Runtime → Run all**. The photos download by themselves from the official links.
 
